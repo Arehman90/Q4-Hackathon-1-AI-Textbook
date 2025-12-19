@@ -1,0 +1,82 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-font-family-base: "system-ui", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.65;
+  --ifm-color-primary: #34629B;
+  --ifm-color-primary-dark: #2F598D;
+  --ifm-color-primary-darker: #2D5485;
+  --ifm-color-primary-darkest: #25466F;
+  --ifm-color-primary-light: #396BA5;
+  --ifm-color-primary-lighter: #3B6FAC;
+  --ifm-color-primary-lightest: #467AB9;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #5A9BD6;
+  --ifm-color-primary-dark: #518CC1;
+  --ifm-color-primary-darker: #4E85B9;
+  --ifm-color-primary-darkest: #406F97;
+  --ifm-color-primary-light: #63A9EB;
+  --ifm-color-primary-lighter: #6BB2F0;
+  --ifm-color-primary-lightest: #7EC0F4;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+blockquote {
+  border-left: 5px solid var(--ifm-color-primary);
+  padding-left: 1rem;
+  margin-left: 0;
+  font-style: italic;
+  color: var(--ifm-font-color-secondary);
+}
+
+pre, code {
+  font-family: var(--ifm-font-family-monospace);
+}
+
+code {
+  background-color: var(--ifm-color-emphasis-200);
+  padding: 0.2em 0.4em;
+  border-radius: var(--ifm-border-radius);
+  font-size: 87.5%;
+}
+
+pre {
+  background-color: var(--ifm-color-emphasis-210);
+  padding: 1rem;
+  border-radius: var(--ifm-border-radius);
+  overflow: auto;
+}
+
+hr {
+  margin: 3rem 0;
+  border: 0;
+  border-top: 2px solid var(--ifm-color-primary-lightest);
+}
+

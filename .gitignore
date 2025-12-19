@@ -1,0 +1,22 @@
+# temp / ai tools
+GEMINI.md
+*.claude*.md
+C*
+
+
+# secrets
+.env
+
+# node
+node_modules
+
+# ai tools
+.gemini
+.claude
+
+# python
+venv
+__pycache__
+
+# misc
+history

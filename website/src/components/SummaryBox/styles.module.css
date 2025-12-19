@@ -1,0 +1,25 @@
+.summaryBox {
+  margin-top: var(--ifm-spacing-vertical);
+  margin-bottom: var(--ifm-spacing-vertical);
+  border-radius: var(--ifm-border-radius);
+  border-color: var(--ifm-color-primary-light);
+}
+
+.summaryTitle {
+  font-weight: bold;
+  cursor: pointer;
+  padding: var(--ifm-spacing-vertical) var(--ifm-spacing-horizontal);
+  background-color: var(--ifm-color-primary-lighter);
+  color: var(--ifm-color-white);
+  border-top-left-radius: var(--ifm-border-radius);
+  border-top-right-radius: var(--ifm-border-radius);
+}
+
+.summaryContent {
+  padding: var(--ifm-spacing-vertical) var(--ifm-spacing-horizontal);
+  background-color: var(--ifm-background-color);
+  border-bottom-left-radius: var(--ifm-border-radius);
+  border-bottom-right-radius: var(--ifm-border-radius);
+  border: 1px solid var(--ifm-color-primary-light);
+  border-top: none;
+}
