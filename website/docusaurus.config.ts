@@ -148,10 +148,10 @@ const config: Config = {
   
   // Inject Chatbot
   scripts: [
-    '/static/chatbot/chatbot.js',
+    '/chatbot.js',
   ],
   stylesheets: [
-    '/static/chatbot/chatbot.css',
+    '/chatbot.css',
   ],
 };
 
