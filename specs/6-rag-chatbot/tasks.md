@@ -57,107 +57,119 @@
 
 ### User Story 3 - Frontend Interaction (P2)
 
-- [ ] T020 [US3] [MANUAL] Create `website/chatbot.html` with the following HTML structure. Save it to `website/chatbot.html`.
+- [ ] T020 [US3] [MANUAL] Create/update `website/chatbot.html`, `website/chatbot.css`, and `website/chatbot.js` with the following content:
 
+    **`website/chatbot.html`:**
     ```html
-    <div id="chatbot-panel" style="display: none;">
-        <div id="chat-header">
-            <h3>Book Chatbot</h3>
-            <button id="close-chat">X</button>
-        </div>
-        <div id="chat-display">
-            <div class="chat-message bot-message">
-                <p>Hello! Ask me anything about the book.</p>
+    <div id="chatbot-container">
+        <div id="chatbot-panel" style="display: none;">
+            <div id="chat-header">
+                <h3>Book Chatbot</h3>
+                <button id="close-chat">X</button>
+            </div>
+            <div id="chat-display">
+                <!-- Messages will be dynamically inserted here -->
+            </div>
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask a question..." />
+                <button id="chat-send">Send</button>
             </div>
         </div>
-        <div id="chat-input-container">
-            <input type="text" id="chat-input" placeholder="Ask a question..." />
-            <button id="chat-send">Send</button>
-        </div>
+        <button id="open-chat-button" class="fab">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-message-circle"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </button>
     </div>
-    <button id="open-chat-button">Open Chat</button>
     ```
 
-- [ ] T021 [US3] [MANUAL] Create `website/chatbot.css` to style the chat panel with the following CSS. Save it to `website/chatbot.css`.
-
+    **`website/chatbot.css`:**
     ```css
     #chatbot-panel {
         position: fixed;
-        bottom: 20px;
+        bottom: 90px;
         right: 20px;
         width: 350px;
         height: 500px;
         background-color: white;
         border: 1px solid #ccc;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 15px; /* More rounded corners */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         display: flex;
         flex-direction: column;
         font-family: Arial, sans-serif;
         z-index: 1000;
+        transition: opacity 0.3s, transform 0.3s;
     }
 
     #chat-header {
-        background-color: #f0f0f0;
-        padding: 10px;
-        border-bottom: 1px solid #ccc;
+        background-color: #f7f7f7;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
     }
 
     #chat-header h3 {
         margin: 0;
-        font-size: 1.2em;
+        font-size: 1.1em;
+        font-weight: 600;
     }
 
     #close-chat {
         background: none;
         border: none;
-        font-size: 1.2em;
+        font-size: 1.5em;
         cursor: pointer;
+        color: #999;
     }
 
     #chat-display {
         flex-grow: 1;
-        padding: 10px;
+        padding: 15px;
         overflow-y: auto;
         display: flex;
         flex-direction: column;
+        background-color: #f9f9f9;
     }
 
     .chat-message {
-        margin-bottom: 10px;
-        padding: 8px 12px;
-        border-radius: 15px;
-        max-width: 80%;
+        margin-bottom: 12px;
+        padding: 10px 15px;
+        border-radius: 20px;
+        max-width: 85%;
+        word-wrap: break-word;
     }
 
     .user-message {
         align-self: flex-end;
         background-color: #007bff;
         color: white;
-        border-bottom-right-radius: 2px;
+        border-bottom-right-radius: 5px;
     }
 
     .bot-message {
         align-self: flex-start;
-        background-color: #e2e2e2;
+        background-color: #e9e9eb;
         color: black;
-        border-bottom-left-radius: 2px;
+        border-bottom-left-radius: 5px;
     }
 
     #chat-input-container {
         display: flex;
-        padding: 10px;
-        border-top: 1px solid #ccc;
+        padding: 15px;
+        border-top: 1px solid #eee;
+        background-color: #f7f7f7;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
     }
 
     #chat-input {
         flex-grow: 1;
-        padding: 8px;
+        padding: 10px;
         border: 1px solid #ccc;
-        border-radius: 5px;
+        border-radius: 20px;
         margin-right: 10px;
     }
 
@@ -165,40 +177,44 @@
         background-color: #007bff;
         color: white;
         border: none;
-        padding: 8px 15px;
-        border-radius: 5px;
+        padding: 10px 15px;
+        border-radius: 20px;
         cursor: pointer;
+        font-weight: 600;
     }
 
-    #open-chat-button {
+    .fab {
         position: fixed;
         bottom: 20px;
         right: 20px;
+        width: 60px;
+        height: 60px;
         background-color: #007bff;
         color: white;
         border: none;
-        padding: 15px 20px;
-        border-radius: 30px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         cursor: pointer;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         z-index: 1000;
+        transition: transform 0.2s;
     }
 
-    .chat-message.thinking-message {
-        align-self: flex-start;
-        background-color: #d1ecf1; /* Light blue for thinking state */
-        color: #0c5460;
+    .fab:hover {
+        transform: scale(1.1);
+    }
+    
+    .thinking-message {
         font-style: italic;
-        border-bottom-left-radius: 2px;
     }
     ```
 
-- [ ] T022 [US3] [MANUAL] Create `website/chatbot.js` with the following JavaScript. Save it to `website/chatbot.js`.
-
+    **`website/chatbot.js`:**
     ```javascript
     document.addEventListener('DOMContentLoaded', async () => {
-        // Dynamically load chatbot.html content
-        const response = await fetch('/chatbot.html'); // Path is relative to baseUrl
+        const response = await fetch('/chatbot.html');
         const chatbotHtml = await response.text();
         document.body.insertAdjacentHTML('beforeend', chatbotHtml);
 
@@ -209,26 +225,26 @@
         const chatSendButton = document.getElementById('chat-send');
         const chatDisplay = document.getElementById('chat-display');
 
-        let chatHistory = []; // New: In-memory chat history
+        let chatHistory = [{ sender: 'bot', text: 'Hello! Ask me anything about the book.' }];
 
-        // Function to render chat history
         const renderChatHistory = () => {
-            chatDisplay.innerHTML = ''; // Clear current display
+            chatDisplay.innerHTML = '';
             chatHistory.forEach(message => {
-                chatDisplay.innerHTML += `<div class="chat-message ${message.sender}-message"><p>${message.text}</p></div>`;
+                const messageEl = document.createElement('div');
+                messageEl.classList.add('chat-message', `${message.sender}-message`);
+                const p = document.createElement('p');
+                p.textContent = message.text;
+                messageEl.appendChild(p);
+                chatDisplay.appendChild(messageEl);
             });
             chatDisplay.scrollTop = chatDisplay.scrollHeight;
         };
-
-        // New: Initial bot message to add to history
-        chatHistory.push({ sender: 'bot', text: 'Hello! Ask me anything about the book.' });
+        
         renderChatHistory();
 
-        // Function to toggle chat panel visibility
         openChatButton.addEventListener('click', () => {
             chatbotPanel.style.display = 'flex';
             openChatButton.style.display = 'none';
-            renderChatHistory(); // Render history when opening
         });
 
         closeChatButton.addEventListener('click', () => {
@@ -236,63 +252,48 @@
             openChatButton.style.display = 'block';
         });
 
-        // Function to send message
-        const sendMessage = () => {
+        const sendMessage = async () => {
             const userMessage = chatInput.value.trim();
-            if (userMessage) {
-                chatHistory.push({ sender: 'user', text: userMessage }); // Add to history
-                renderChatHistory(); // Render updated history
-                chatInput.value = ''; // Clear input
+            if (!userMessage) return;
 
-                // Show thinking message
-                const thinkingMessageDiv = document.createElement('div');
-                thinkingMessageDiv.classList.add('chat-message', 'bot-message', 'thinking-message');
-                thinkingMessageDiv.innerHTML = `<p>Thinking...</p>`;
-                chatDisplay.appendChild(thinkingMessageDiv);
-                chatDisplay.scrollTop = chatDisplay.scrollHeight;
+            chatHistory.push({ sender: 'user', text: userMessage });
+            renderChatHistory();
+            chatInput.value = '';
 
-                // Send message to backend
-                fetch('http://127.0.0.1:8001/chat', { // Backend URL
+            const thinkingEl = document.createElement('div');
+            thinkingEl.classList.add('chat-message', 'bot-message', 'thinking-message');
+            const p = document.createElement('p');
+            p.textContent = 'Thinking...';
+            thinkingEl.appendChild(p);
+            chatDisplay.appendChild(thinkingEl);
+            chatDisplay.scrollTop = chatDisplay.scrollHeight;
+
+            try {
+                const res = await fetch('http://127.0.0.1:8001/chat', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ question: userMessage }),
-                })
-                .then(response => response.json())
-                .then(data => {
-                    // Remove thinking message
-                    chatDisplay.removeChild(thinkingMessageDiv);
-                    // Display bot response
-                    const botMessage = data.answer;
-                    chatHistory.push({ sender: 'bot', text: botMessage }); // Add to history
-                    renderChatHistory(); // Render updated history
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    chatDisplay.removeChild(thinkingMessageDiv);
-                    chatHistory.push({ sender: 'bot', text: 'Error: Could not connect to the chatbot.' }); // Add error to history
-                    renderChatHistory(); // Render updated history
                 });
+                const data = await res.json();
+                chatHistory.push({ sender: 'bot', text: data.answer });
+            } catch (error) {
+                console.error('Error:', error);
+                chatHistory.push({ sender: 'bot', text: 'Error: Could not connect to the chatbot.' });
+            } finally {
+                renderChatHistory();
             }
         };
 
-        // Send message on button click
         chatSendButton.addEventListener('click', sendMessage);
-
-        // Send message on Enter key press
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
-        });
+        chatInput.addEventListener('keypress', (e) => e.key === 'Enter' && sendMessage());
     });
     ```
-
-- [ ] T023 [US3] [MANUAL] Update `website/chatbot.js` to replace the "Open Chat" text button with a Floating Action Button (FAB) using a Robot or Message Icon (SVG). (Update the HTML and CSS in T020/T021 and JS accordingly.)
-- [ ] T024 [US3] [MANUAL] Update `website/chatbot.css` to style the chat window to look like a modern messaging app (Rounded corners, distinct colors for User and AI bubbles). (Update the CSS in T021.)
-- [ ] T025 [US3] [MANUAL] Verify that the input field clears after the user sends a message in `website/chatbot.js`. (Already implemented in `website/chatbot.js`.)
-- [ ] T026 [US3] [MANUAL] Verify that a "Loading..." animation or text is displayed while waiting for the AI response in `website/chatbot.js`. (Already implemented in `website/chatbot.js`.)
+- [ ] T021 [US3] (Cancelled - consolidated into T020)
+- [ ] T022 [US3] (Cancelled - consolidated into T020)
+- [ ] T023 [US3] (Cancelled - consolidated into T020)
+- [ ] T024 [US3] (Cancelled - consolidated into T020)
+- [ ] T025 [US3] (Cancelled - consolidated into T020)
+- [ ] T026 [US3] (Cancelled - consolidated into T020)
 
 ---
 
@@ -300,7 +301,7 @@
 
 **Goal**: Integrate the frontend and backend, and finalize the chatbot feature.
 
-- [ ] T027 [US3] [MANUAL] Modify `website/docusaurus.config.ts` to inject `website/chatbot.css` (via `stylesheets`) and `website/chatbot.js` (via `scripts`) into every Docusaurus page.
+- [ ] T027 [US3] [MANUAL] Modify `website/docusaurus.config.ts` to inject `website/chatbot.css` and `website/chatbot.js` into every Docusaurus page.
 - [ ] T028 [US2] Test the end-to-end functionality of the chatbot on a localhost environment.
 - [ ] T029 [US2] Verify that the chatbot's responses are based only on the book's content.
 
